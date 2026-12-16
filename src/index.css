@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+/* Design tokens from the approved Phase 3 wireframes. */
+@theme {
+  --color-primary: #1f6b3a;
+  --color-primary-tint: #e6f2ea;
+  --color-ink: #1b2a21;
+  --color-muted: #4b5b52;
+  --color-surface: #f6f8f5;
+  --color-line: #d5dddc;
+  --color-warn-bg: #fff4d6;
+  --color-warn: #7a4f00;
+  --color-danger-bg: #fdecec;
+  --color-danger: #a12b2b;
+  --font-sans: system-ui, "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
