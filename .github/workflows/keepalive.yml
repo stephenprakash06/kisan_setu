@@ -1,15 +1,21 @@
 # Keeps the free Supabase project from pausing after a week without activity.
-# MANUAL ONLY for now. In Phase 5 the database gets a small public health function,
-# and this workflow will be switched to run on a schedule and call it.
 # Needs repository secrets SUPABASE_URL and SUPABASE_ANON_KEY (public values only).
+# Until those secrets exist (before the cloud project is created) the job does nothing.
+# Note: GitHub pauses scheduled workflows in a repository with no activity for 60 days.
 name: Keep Supabase awake
 on:
+  schedule:
+    - cron: '0 6 */3 * *'
   workflow_dispatch:
 jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Ping auth health endpoint
+      - name: Call the database health function
+        env:
+          URL: ${{ secrets.SUPABASE_URL }}
+          KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: |
-          curl --fail --silent --show-error "${{ secrets.SUPABASE_URL }}/auth/v1/health" \
-            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}"
+          if [ -z "$URL" ] || [ -z "$KEY" ]; then echo "Secrets not set yet; skipping."; exit 0; fi
+          curl --fail --silent --show-error -X POST "$URL/rest/v1/rpc/health" \
+            -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}'

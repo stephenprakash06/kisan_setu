@@ -1,0 +1,44 @@
+import { Link, Outlet } from 'react-router-dom'
+import { useAuth } from '../../features/auth/AuthContext.js'
+import StatusBadge from '../ui/StatusBadge.jsx'
+import { NAV, ROLE_LABEL } from '../../lib/navigation.js'
+
+export default function DashboardShell() {
+  const { profile, signOut } = useAuth()
+  const items = NAV[profile.role] ?? []
+  return (
+    <div className="flex min-h-screen flex-col">
+      <header className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-6 py-3">
+        <Link to="/" className="text-xl font-bold text-primary">
+          KisanSetu
+        </Link>
+        <div className="flex flex-wrap items-center gap-3 text-sm">
+          <span className="font-medium">{profile.full_name}</span>
+          <span className="text-muted">{ROLE_LABEL[profile.role]}</span>
+          {profile.role !== 'admin' && <StatusBadge status={profile.verification} />}
+          <button onClick={signOut} className="min-h-11 rounded-lg border border-primary px-4 text-primary">
+            Sign out
+          </button>
+        </div>
+      </header>
+      <div className="flex flex-1 flex-col md:flex-row">
+        <nav aria-label="Dashboard" className="flex gap-1 overflow-x-auto border-b border-line bg-surface p-3 md:w-52 md:flex-col md:border-b-0 md:border-r">
+          {items.map((label, i) =>
+            i === 0 ? (
+              <span key={label} aria-current="page" className="whitespace-nowrap rounded-lg bg-primary-tint px-3 py-2 text-sm font-semibold text-primary">
+                {label}
+              </span>
+            ) : (
+              <span key={label} aria-disabled="true" title="Coming in a later phase" className="whitespace-nowrap rounded-lg px-3 py-2 text-sm text-muted opacity-70">
+                {label}
+              </span>
+            ),
+          )}
+        </nav>
+        <main className="flex-1 p-6">
+          <Outlet />
+        </main>
+      </div>
+    </div>
+  )
+}

@@ -30,3 +30,10 @@ dist-ssr
 supabase/.temp
 supabase/.branches
 supabase/functions/.env
+
+# Local-only seed (holds a local admin login)
+supabase/seed.local*.sql
+!supabase/seed.local.example.sql
+
+supabase/snippets/
+test-output.txt
