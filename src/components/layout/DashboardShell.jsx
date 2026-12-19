@@ -1,7 +1,9 @@
-import { Link, Outlet } from 'react-router-dom'
+import { Link, NavLink, Outlet } from 'react-router-dom'
 import { useAuth } from '../../features/auth/AuthContext.js'
 import StatusBadge from '../ui/StatusBadge.jsx'
 import { NAV, ROLE_LABEL } from '../../lib/navigation.js'
+
+const base = 'whitespace-nowrap rounded-lg px-3 py-2 text-sm'
 
 export default function DashboardShell() {
   const { profile, signOut } = useAuth()
@@ -23,14 +25,19 @@ export default function DashboardShell() {
       </header>
       <div className="flex flex-1 flex-col md:flex-row">
         <nav aria-label="Dashboard" className="flex gap-1 overflow-x-auto border-b border-line bg-surface p-3 md:w-52 md:flex-col md:border-b-0 md:border-r">
-          {items.map((label, i) =>
-            i === 0 ? (
-              <span key={label} aria-current="page" className="whitespace-nowrap rounded-lg bg-primary-tint px-3 py-2 text-sm font-semibold text-primary">
-                {label}
-              </span>
+          {items.map((item) =>
+            item.to ? (
+              <NavLink
+                key={item.label}
+                to={item.to}
+                end
+                className={({ isActive }) => `${base} ${isActive ? 'bg-primary-tint font-semibold text-primary' : 'text-ink hover:bg-primary-tint'}`}
+              >
+                {item.label}
+              </NavLink>
             ) : (
-              <span key={label} aria-disabled="true" title="Coming in a later phase" className="whitespace-nowrap rounded-lg px-3 py-2 text-sm text-muted opacity-70">
-                {label}
+              <span key={item.label} aria-disabled="true" title="Coming in a later phase" className={`${base} text-muted opacity-70`}>
+                {item.label}
               </span>
             ),
           )}

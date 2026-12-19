@@ -10,11 +10,13 @@ import SignupPage from '../features/auth/pages/SignupPage.jsx'
 import ForgotPasswordPage from '../features/auth/pages/ForgotPasswordPage.jsx'
 import ResetPasswordPage from '../features/auth/pages/ResetPasswordPage.jsx'
 import DashboardHome from '../features/dashboard/DashboardHome.jsx'
+import VerificationPage from '../features/verification/pages/VerificationPage.jsx'
+import AdminVerificationPage from '../features/verification/pages/AdminVerificationPage.jsx'
 import { GuestOnly, RedirectByRole, RequireAuth, RequireRole } from '../routes/guards/guards.jsx'
 
-const dashboard = (role) => ({
+const dashboard = (role, extra = []) => ({
   element: <RequireRole roles={[role]} />,
-  children: [{ element: <DashboardShell />, children: [{ path: `/${role}`, element: <DashboardHome /> }] }],
+  children: [{ element: <DashboardShell />, children: [{ path: `/${role}`, element: <DashboardHome /> }, ...extra] }],
 })
 
 export const routes = [
@@ -33,10 +35,10 @@ export const routes = [
       { path: '*', element: <NotFound /> },
     ],
   },
-  dashboard('farmer'),
+  dashboard('farmer', [{ path: '/farmer/verification', element: <VerificationPage /> }]),
   dashboard('buyer'),
-  dashboard('company'),
-  dashboard('admin'),
+  dashboard('company', [{ path: '/company/verification', element: <VerificationPage /> }]),
+  dashboard('admin', [{ path: '/admin/verification', element: <AdminVerificationPage /> }]),
 ]
 
 export const router = createBrowserRouter(routes)

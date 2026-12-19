@@ -34,7 +34,9 @@ Suspended accounts lose every write and cannot browse other accounts. Their prod
 | avatars (1 MB, jpeg/png/webp) | Public | The user, only the file `<user id>/avatar.webp` |
 | verification-docs (5 MB, pdf/jpeg/png) | Owner and admins | Farmer or company, in folder `<user id>/`; only admins delete |
 
+Supabase itself blocks plain SQL `DELETE` on stored files for everyone. Files are removed through the Storage API, which still applies the delete rules above.
+
 ## Settings outside the database
 
 - Browser API row limit is set to 100 in `supabase/config.jsonc`. On the cloud project set the same value (Settings, API, Max rows).
-- The browser can call these functions: `health`, `get_my_profile` and the five small helpers used by the rules. Nothing else.
+- The browser can call only these functions: `health`, `get_my_profile`, the five small helpers used by the rules, `request_verification` and the admin verification functions (each checks the caller is an administrator). The test `005_function_privileges` enforces the exact list.
