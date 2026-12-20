@@ -19,7 +19,7 @@ export default function DashboardShell() {
           <Avatar name={profile.full_name} path={profile.avatar_path} version={profile.updated_at} size={36} />
           <span className="font-medium">{profile.full_name}</span>
           <span className="text-muted">{ROLE_LABEL[profile.role]}</span>
-          {profile.role !== 'admin' && <StatusBadge status={profile.verification} />}
+          {(profile.role === 'farmer' || profile.role === 'company') && <StatusBadge status={profile.verification} />}
           <button onClick={signOut} className="min-h-11 rounded-lg border border-primary px-4 text-primary">
             Sign out
           </button>
@@ -32,7 +32,7 @@ export default function DashboardShell() {
               <NavLink
                 key={item.label}
                 to={item.to}
-                end
+                end={item.to === `/${profile.role}`}
                 className={({ isActive }) => `${base} ${isActive ? 'bg-primary-tint font-semibold text-primary' : 'text-ink hover:bg-primary-tint'}`}
               >
                 {item.label}

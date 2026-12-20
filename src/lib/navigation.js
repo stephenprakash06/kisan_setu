@@ -4,12 +4,13 @@ export const NAV = {
     { label: 'Overview', to: '/farmer' },
     { label: 'Verification', to: '/farmer/verification' },
     { label: 'My products', to: '/farmer/products' },
-    { label: 'Offers' }, { label: 'Orders' }, { label: 'Jobs' }, { label: 'Messages' },
+    { label: 'Offers', to: '/farmer/offers' }, { label: 'Orders', to: '/farmer/orders' }, { label: 'Jobs' }, { label: 'Messages' },
     { label: 'Profile', to: '/farmer/profile' },
   ],
   buyer: [
     { label: 'Overview', to: '/buyer' },
-    { label: 'Browse products' }, { label: 'My offers' }, { label: 'Orders' }, { label: 'Messages' }, { label: 'Profile' },
+    { label: 'Browse products', to: '/products' }, { label: 'My offers', to: '/buyer/offers' }, { label: 'Orders', to: '/buyer/orders' }, { label: 'Messages' },
+    { label: 'Profile', to: '/buyer/profile' },
   ],
   company: [
     { label: 'Overview', to: '/company' },

@@ -7,11 +7,10 @@ import Spinner from '../../../components/feedback/Spinner.jsx'
 import { publicUrl } from '../../media/api/mediaApi.js'
 import { friendlyDbError } from '../../../lib/dbErrors.js'
 import { formatINR, formatQty } from '../../../lib/format.js'
-import { GRADES, PRODUCT_STATUS_LABEL } from '../../../lib/options.js'
+import { gradeLabel, PRODUCT_STATUS_LABEL } from '../../../lib/options.js'
 import { listMyProducts, setProductStatus } from '../api/productsApi.js'
 
 const FILTERS = [['all', 'All'], ['active', 'Active'], ['inactive', 'Inactive'], ['sold_out', 'Sold out'], ['archived', 'Archived']]
-const gradeLabel = (v) => GRADES.find((g) => g.value === v)?.label ?? v
 const badge = {
   active: 'bg-primary-tint text-primary',
   inactive: 'bg-surface text-muted border border-line',
@@ -37,7 +36,7 @@ export default function MyProductsPage() {
     onSuccess: () => {
       setConfirmId(null)
       queryClient.invalidateQueries({ queryKey: ['my-products'] })
-      queryClient.invalidateQueries({ queryKey: ['farmer-stats'] })
+      queryClient.invalidateQueries({ queryKey: ['dashboard-stats'] })
     },
     onError: (e) => {
       setConfirmId(null)

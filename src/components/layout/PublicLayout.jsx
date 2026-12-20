@@ -12,6 +12,8 @@ export default function PublicLayout() {
           KisanSetu
         </Link>
         <nav className="flex items-center gap-2" aria-label="Account">
+          <Link to="/products" className="hidden min-h-11 items-center px-3 text-sm text-ink sm:inline-flex">Products</Link>
+          <Link to="/farmers" className="hidden min-h-11 items-center px-3 text-sm text-ink sm:inline-flex">Farmers</Link>
           {!loading && session && (
             <>
               <Link to="/dashboard" className={`${linkBtn} bg-primary text-white`}>

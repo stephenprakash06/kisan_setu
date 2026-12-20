@@ -107,7 +107,7 @@ export default function ProductFormPage() {
     onSuccess: ({ productId, failed }) => {
       queryClient.invalidateQueries({ queryKey: ['my-products'] })
       queryClient.invalidateQueries({ queryKey: ['product', id] })
-      queryClient.invalidateQueries({ queryKey: ['farmer-stats'] })
+      queryClient.invalidateQueries({ queryKey: ['dashboard-stats'] })
       if (failed.length) {
         navigate(`/farmer/products/${productId}/edit`, { state: {}, replace: true })
         setNewFiles([])

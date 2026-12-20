@@ -9,6 +9,11 @@ export default function Landing() {
       <p className="max-w-xl text-muted">
         A marketplace where farmers sell produce, negotiate prices with buyers and find work with agricultural companies.
       </p>
+      <div>
+        <Link to="/products" className="inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-sm font-medium text-white">
+          Browse products
+        </Link>
+      </div>
       {!loading && !session && (
         <div className="flex gap-3">
           <Link to="/signup" className="inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-sm font-medium text-white">

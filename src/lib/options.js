@@ -7,6 +7,7 @@ export const GRADES = [
   { value: 'ungraded', label: 'Ungraded' }, { value: 'grade_a', label: 'Grade A' }, { value: 'grade_b', label: 'Grade B' },
   { value: 'grade_c', label: 'Grade C' }, { value: 'organic', label: 'Organic' },
 ]
+export const gradeLabel = (v) => GRADES.find((g) => g.value === v)?.label ?? v
 export const AVAILABILITY = [
   { value: 'available', label: 'Available for work' }, { value: 'limited', label: 'Limited availability' }, { value: 'unavailable', label: 'Not available' },
 ]

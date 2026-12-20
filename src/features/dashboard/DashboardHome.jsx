@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
-import { getFarmerStats } from './api/statsApi.js'
+import { getStats } from './api/statsApi.js'
 import { useAuth } from '../auth/AuthContext.js'
 import Alert from '../../components/feedback/Alert.jsx'
 
 const NEXT = {
-  farmer: 'Offers, orders and jobs arrive in later build steps.',
-  buyer: 'Browsing products and making offers arrive in a later build step.',
+  farmer: 'Jobs and messages arrive in later build steps.',
+  buyer: 'Messages arrive in a later build step.',
   company: 'Farmer search and job posting arrive in later build steps.',
   admin: 'More moderation tools arrive in later build steps.',
 }
@@ -21,7 +21,8 @@ export default function DashboardHome() {
   const { profile } = useAuth()
   const needsVerification = profile.role === 'farmer' || profile.role === 'company'
   const banner = needsVerification ? BANNER[profile.verification] : null
-  const stats = useQuery({ queryKey: ['farmer-stats'], queryFn: getFarmerStats, enabled: profile.role === 'farmer' })
+  const hasStats = profile.role === 'farmer' || profile.role === 'buyer'
+  const stats = useQuery({ queryKey: ['dashboard-stats', profile.role], queryFn: () => getStats(profile.role), enabled: hasStats })
   return (
     <section className="flex flex-col gap-4">
       <h1 className="text-2xl font-bold">Welcome, {profile.full_name}</h1>
@@ -33,13 +34,16 @@ export default function DashboardHome() {
           </Link>
         </Alert>
       )}
-      {profile.role === 'farmer' && (
+      {hasStats && (
         <div className="grid gap-3 sm:grid-cols-3">
-          {[['Active listings', stats.data?.activeListings], ['Open offers', stats.data?.openOffers], ['Confirmed orders', stats.data?.confirmedOrders]].map(([label, n]) => (
-            <div key={label} className="rounded-xl border border-line p-4">
+          {(profile.role === 'farmer'
+            ? [['Active listings', stats.data?.activeListings, '/farmer/products'], ['Waiting for your answer', stats.data?.waitingForYou, '/farmer/offers'], ['Confirmed orders', stats.data?.confirmedOrders, '/farmer/orders']]
+            : [['Open negotiations', stats.data?.openNegotiations, '/buyer/offers'], ['Waiting for your answer', stats.data?.waitingForYou, '/buyer/offers'], ['Confirmed orders', stats.data?.confirmedOrders, '/buyer/orders']]
+          ).map(([label, n, to]) => (
+            <Link key={label} to={to} className="rounded-xl border border-line p-4 hover:bg-primary-tint">
               <div className="text-2xl font-bold">{stats.isSuccess ? n : '-'}</div>
               <div className="text-sm text-muted">{label}</div>
-            </div>
+            </Link>
           ))}
         </div>
       )}

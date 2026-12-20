@@ -54,3 +54,26 @@ export async function removeAvatar(userId) {
   if (row.error) throw row.error
   await db.storage.from('avatars').remove([`${userId}/avatar.webp`])
 }
+
+export async function getBuyerProfile(userId) {
+  const db = client()
+  const [profile, buyer, contact] = await Promise.all([
+    db.from('profiles').select('id, full_name, avatar_path, state, district, updated_at').eq('id', userId).single(),
+    db.from('buyer_profiles').select('buyer_type, business_name, about, interested_crops').eq('profile_id', userId).single(),
+    db.from('profile_contacts').select('phone').eq('profile_id', userId).maybeSingle(),
+  ])
+  for (const r of [profile, buyer, contact]) if (r.error) throw r.error
+  return { profile: profile.data, buyer: buyer.data, phone: contact.data?.phone ?? '' }
+}
+
+export async function saveBuyerProfile(userId, { profile, buyer, phone }) {
+  const db = client()
+  const a = await db.from('profiles').update(profile).eq('id', userId)
+  if (a.error) throw a.error
+  const b = await db.from('buyer_profiles').update(buyer).eq('profile_id', userId)
+  if (b.error) throw b.error
+  const c = phone
+    ? await db.from('profile_contacts').upsert({ profile_id: userId, phone }, { onConflict: 'profile_id' })
+    : await db.from('profile_contacts').delete().eq('profile_id', userId)
+  if (c.error) throw c.error
+}

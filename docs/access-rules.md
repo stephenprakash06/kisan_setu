@@ -14,7 +14,7 @@ All of this is enforced in the database and proven by `supabase/tests/database/0
 | verification_requests | none | Own (created by function) | Own | Own | Read all; decide by function |
 | products | Read active | Own: read, add (verified), edit, archive; never delete or mark removed | Read active | Read active | Read all; remove by function |
 | product_images | Images of visible products | Own products | Read | Read | Read |
-| offers, offer_history | none | Read on own products | Read own | none | Read all; no writes |
+| offers, offer_history (read only; written by `submit_offer` and `respond_to_offer`) | none | Read on own products | Read own | none | Read all; no writes |
 | orders | none | Read own | Read own | none | Read all; no writes |
 | jobs | none | Read open jobs | none | Own: read, add (verified to publish), edit, close | Read all; remove by function |
 | applications | none | Read own; apply by function | none | Read for own jobs; status by function | Read all |
@@ -39,4 +39,4 @@ Supabase itself blocks plain SQL `DELETE` on stored files for everyone. Files ar
 ## Settings outside the database
 
 - Browser API row limit is set to 100 in `supabase/config.jsonc`. On the cloud project set the same value (Settings, API, Max rows).
-- The browser can call only these functions: `health`, `get_my_profile`, the five small helpers used by the rules, `request_verification` and the admin verification functions (each checks the caller is an administrator). The test `005_function_privileges` enforces the exact list.
+- The browser can call only these functions (plus `submit_offer`, `respond_to_offer`, `update_order_status`, `list_my_offers` and `list_my_orders` since Phase 8): `health`, `get_my_profile`, the five small helpers used by the rules, `request_verification` and the admin verification functions (each checks the caller is an administrator). The test `005_function_privileges` enforces the exact list.

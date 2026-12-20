@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { GRADES, INDIAN_STATES, UNITS } from '../options.js'
 
-const num = (min, max, { exclusiveMin = false, message } = {}) =>
+export const num = (min, max, { exclusiveMin = false, message } = {}) =>
   z
     .string()
     .trim()
