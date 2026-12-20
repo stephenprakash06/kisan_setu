@@ -3,7 +3,9 @@ export const NAV = {
   farmer: [
     { label: 'Overview', to: '/farmer' },
     { label: 'Verification', to: '/farmer/verification' },
-    { label: 'My products' }, { label: 'Offers' }, { label: 'Orders' }, { label: 'Jobs' }, { label: 'Messages' }, { label: 'Profile' },
+    { label: 'My products', to: '/farmer/products' },
+    { label: 'Offers' }, { label: 'Orders' }, { label: 'Jobs' }, { label: 'Messages' },
+    { label: 'Profile', to: '/farmer/profile' },
   ],
   buyer: [
     { label: 'Overview', to: '/buyer' },

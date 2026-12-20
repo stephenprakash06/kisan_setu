@@ -19,7 +19,7 @@ export default function LoginPage() {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm({ resolver: zodResolver(loginSchema) })
+  } = useForm({ resolver: zodResolver(loginSchema), defaultValues: { email: '', password: '' } })
 
   async function onSubmit(values) {
     setServerError('')

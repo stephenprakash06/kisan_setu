@@ -108,7 +108,7 @@ npm install
 npm run db:stop
 npm run db:start
 npm run db:reset
-npm run db:test      # 220 database tests
+npm run db:test      # 237 database tests
 npm test             # 36 front-end tests
 npm run dev
 ```
@@ -138,7 +138,7 @@ To get a local administrator back after every reset, copy `supabase/examples/see
 
 - Migrations 9 to 11 add the helper functions, table permissions and policies, and storage buckets and rules. Summary table: `docs/access-rules.md`.
 - `npm run db:test` now includes 116 attack-style tests (`003_access_rules.test.sql`). Each one runs a query as a real database role (visitor, farmer, buyer, company, admin, suspended user) and checks it is allowed or refused.
-- After pulling this version run `npm run db:reset` and then `npm run db:test`. All 220 should pass. Local API row limit is now 100.
+- After pulling this version run `npm run db:reset` and then `npm run db:test`. All 237 should pass. Local API row limit is now 100.
 - Not covered yet (needs the functions built in later phases): offers, orders, hiring changes, verification decisions and admin actions. Until then those tables are read-only for everyone.
 
 ## Verification (Phase 6b)
@@ -149,3 +149,12 @@ To get a local administrator back after every reset, copy `supabase/examples/see
 - If the file deletion step fails after a decision, the decision is still saved. Use **Delete pending documents** on the admin page to retry.
 - Known limitation: if a request is refused after the file was uploaded (for example a rate limit), the uploaded file stays in private storage because users cannot delete files. The screen checks for this case before uploading. A maintenance clean-up comes in Phase 12.
 - New migration `20260101000012_verification_functions.sql`. New tests: `004_verification.test.sql` (54 checks, including approve then list a product) and `005_function_privileges.test.sql`, which lists exactly which database functions the browser may call. Every new function must revoke public access and be added to that list.
+
+## Farmer dashboard (Phase 7)
+
+- **Profile:** `/farmer/profile`. Picture, name, mobile number (private), state, district, village, experience, crops, skills, resources, availability. The picture is cropped to a 256 px square in the browser and stored at `<user id>/avatar.webp`.
+- **My products:** `/farmer/products`. List with status filter; add, edit, activate, deactivate, archive and restore. Only verified farmers can add products. Archiving needs a second click.
+- **Product form:** up to 3 pictures per product, resized in the browser (longest side 1280 px). Crop name and unit lock once a buyer has made an offer. A listing with zero stock becomes "sold out" automatically.
+- **Overview:** active listings, open offers and confirmed orders for the signed-in farmer.
+- New migration `20260101000013_products_support.sql` and tests `006_products_support.test.sql`.
+- Fixed a bug found by the tests: submitting a form without touching a text box showed "Invalid input: expected string, received undefined". All forms now have complete defaults and show plain messages.

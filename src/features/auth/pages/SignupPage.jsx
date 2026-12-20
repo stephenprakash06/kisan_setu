@@ -26,7 +26,7 @@ export default function SignupPage() {
     control,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm({ resolver: zodResolver(signupSchema), defaultValues: { consent: false } })
+  } = useForm({ resolver: zodResolver(signupSchema), defaultValues: { fullName: '', companyName: '', email: '', password: '', confirmPassword: '', consent: false } })
   const role = useWatch({ control, name: 'role' })
 
   async function onSubmit(values) {

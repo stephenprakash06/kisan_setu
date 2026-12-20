@@ -11,6 +11,9 @@ import ForgotPasswordPage from '../features/auth/pages/ForgotPasswordPage.jsx'
 import ResetPasswordPage from '../features/auth/pages/ResetPasswordPage.jsx'
 import DashboardHome from '../features/dashboard/DashboardHome.jsx'
 import VerificationPage from '../features/verification/pages/VerificationPage.jsx'
+import FarmerProfilePage from '../features/profiles/pages/FarmerProfilePage.jsx'
+import MyProductsPage from '../features/products/pages/MyProductsPage.jsx'
+import ProductFormPage from '../features/products/pages/ProductFormPage.jsx'
 import AdminVerificationPage from '../features/verification/pages/AdminVerificationPage.jsx'
 import { GuestOnly, RedirectByRole, RequireAuth, RequireRole } from '../routes/guards/guards.jsx'
 
@@ -35,7 +38,13 @@ export const routes = [
       { path: '*', element: <NotFound /> },
     ],
   },
-  dashboard('farmer', [{ path: '/farmer/verification', element: <VerificationPage /> }]),
+  dashboard('farmer', [
+    { path: '/farmer/verification', element: <VerificationPage /> },
+    { path: '/farmer/products', element: <MyProductsPage /> },
+    { path: '/farmer/products/new', element: <ProductFormPage /> },
+    { path: '/farmer/products/:id/edit', element: <ProductFormPage /> },
+    { path: '/farmer/profile', element: <FarmerProfilePage /> },
+  ]),
   dashboard('buyer'),
   dashboard('company', [{ path: '/company/verification', element: <VerificationPage /> }]),
   dashboard('admin', [{ path: '/admin/verification', element: <AdminVerificationPage /> }]),

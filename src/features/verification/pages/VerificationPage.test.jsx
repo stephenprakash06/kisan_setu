@@ -74,6 +74,14 @@ describe('VerificationPage', () => {
     expect(screen.queryByLabelText('Document type')).not.toBeInTheDocument()
   })
 
+  it('shows plain messages when a company submits an empty form', async () => {
+    const user = renderPage(company('unverified'))
+    await user.click(await screen.findByRole('button', { name: 'Send for review' }))
+    expect(await screen.findByText('Choose a document type')).toBeInTheDocument()
+    expect(screen.getByText('Enter the registration number')).toBeInTheDocument()
+    expect(screen.queryByText(/expected string/)).not.toBeInTheDocument()
+  })
+
   it('refuses a wrong file type or a big file without uploading', async () => {
     const user = renderPage(farmer('unverified'))
     await user.selectOptions(await screen.findByLabelText('Document type'), 'land_record')

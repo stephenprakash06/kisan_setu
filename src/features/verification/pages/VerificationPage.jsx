@@ -40,7 +40,7 @@ export default function VerificationPage() {
     setError,
     reset,
     formState: { errors },
-  } = useForm({ resolver: zodResolver(isCompany ? companyRequestSchema : farmerRequestSchema) })
+  } = useForm({ resolver: zodResolver(isCompany ? companyRequestSchema : farmerRequestSchema), defaultValues: { documentType: '', registrationNumber: '' } })
 
   const submit = useMutation({
     mutationFn: async (values) => {

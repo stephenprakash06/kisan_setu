@@ -37,6 +37,9 @@ describe('SignupPage', () => {
     const user = setup()
     await user.click(screen.getByRole('button', { name: 'Create account' }))
     expect(await screen.findByText('Choose how you will use KisanSetu')).toBeInTheDocument()
+    expect(screen.getByText('Enter your full name')).toBeInTheDocument()
+    expect(screen.getByText('Enter your email address')).toBeInTheDocument()
+    expect(screen.queryByText(/expected string/)).not.toBeInTheDocument()
     expect(authApi.signUp).not.toHaveBeenCalled()
   })
 

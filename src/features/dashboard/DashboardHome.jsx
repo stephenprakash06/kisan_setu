@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom'
+import { useQuery } from '@tanstack/react-query'
+import { getFarmerStats } from './api/statsApi.js'
 import { useAuth } from '../auth/AuthContext.js'
 import Alert from '../../components/feedback/Alert.jsx'
 
 const NEXT = {
-  farmer: 'Product listing arrives in the next build step. Once verified, you will list your produce here.',
+  farmer: 'Offers, orders and jobs arrive in later build steps.',
   buyer: 'Browsing products and making offers arrive in a later build step.',
   company: 'Farmer search and job posting arrive in later build steps.',
   admin: 'More moderation tools arrive in later build steps.',
@@ -19,6 +21,7 @@ export default function DashboardHome() {
   const { profile } = useAuth()
   const needsVerification = profile.role === 'farmer' || profile.role === 'company'
   const banner = needsVerification ? BANNER[profile.verification] : null
+  const stats = useQuery({ queryKey: ['farmer-stats'], queryFn: getFarmerStats, enabled: profile.role === 'farmer' })
   return (
     <section className="flex flex-col gap-4">
       <h1 className="text-2xl font-bold">Welcome, {profile.full_name}</h1>
@@ -29,6 +32,16 @@ export default function DashboardHome() {
             Open verification
           </Link>
         </Alert>
+      )}
+      {profile.role === 'farmer' && (
+        <div className="grid gap-3 sm:grid-cols-3">
+          {[['Active listings', stats.data?.activeListings], ['Open offers', stats.data?.openOffers], ['Confirmed orders', stats.data?.confirmedOrders]].map(([label, n]) => (
+            <div key={label} className="rounded-xl border border-line p-4">
+              <div className="text-2xl font-bold">{stats.isSuccess ? n : '-'}</div>
+              <div className="text-sm text-muted">{label}</div>
+            </div>
+          ))}
+        </div>
       )}
       <Alert tone="info">{NEXT[profile.role]}</Alert>
     </section>

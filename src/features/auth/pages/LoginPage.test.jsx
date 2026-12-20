@@ -23,6 +23,14 @@ function setup(from) {
 describe('LoginPage', () => {
   beforeEach(() => vi.clearAllMocks())
 
+  it('shows plain messages when the form is empty', async () => {
+    const user = setup()
+    await user.click(screen.getByRole('button', { name: 'Log in' }))
+    expect(await screen.findByText('Enter your email address')).toBeInTheDocument()
+    expect(screen.getByText('Enter your password')).toBeInTheDocument()
+    expect(authApi.signIn).not.toHaveBeenCalled()
+  })
+
   it('shows a friendly message for wrong credentials', async () => {
     authApi.signIn.mockRejectedValue({ code: 'invalid_credentials' })
     const user = setup()

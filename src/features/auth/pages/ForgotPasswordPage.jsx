@@ -17,7 +17,7 @@ export default function ForgotPasswordPage() {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm({ resolver: zodResolver(forgotSchema) })
+  } = useForm({ resolver: zodResolver(forgotSchema), defaultValues: { email: '' } })
 
   async function onSubmit({ email }) {
     setServerError('')
