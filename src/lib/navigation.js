@@ -4,7 +4,8 @@ export const NAV = {
     { label: 'Overview', to: '/farmer' },
     { label: 'Verification', to: '/farmer/verification' },
     { label: 'My products', to: '/farmer/products' },
-    { label: 'Offers', to: '/farmer/offers' }, { label: 'Orders', to: '/farmer/orders' }, { label: 'Jobs' }, { label: 'Messages' },
+    { label: 'Offers', to: '/farmer/offers' }, { label: 'Orders', to: '/farmer/orders' },
+    { label: 'Jobs', to: '/farmer/jobs' }, { label: 'Applications', to: '/farmer/applications' }, { label: 'Messages' },
     { label: 'Profile', to: '/farmer/profile' },
   ],
   buyer: [
@@ -15,7 +16,8 @@ export const NAV = {
   company: [
     { label: 'Overview', to: '/company' },
     { label: 'Verification', to: '/company/verification' },
-    { label: 'Find farmers' }, { label: 'My jobs' }, { label: 'Applications' }, { label: 'Invitations' }, { label: 'Messages' }, { label: 'Company profile' },
+    { label: 'Find farmers', to: '/company/farmers' }, { label: 'My jobs', to: '/company/jobs' }, { label: 'Applications', to: '/company/applications' },
+    { label: 'Invitations', to: '/company/invitations' }, { label: 'Messages' }, { label: 'Company profile', to: '/company/profile' },
   ],
   admin: [
     { label: 'Overview', to: '/admin' },

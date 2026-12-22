@@ -5,9 +5,9 @@ import { useAuth } from '../auth/AuthContext.js'
 import Alert from '../../components/feedback/Alert.jsx'
 
 const NEXT = {
-  farmer: 'Jobs and messages arrive in later build steps.',
+  farmer: 'Messages arrive in a later build step.',
   buyer: 'Messages arrive in a later build step.',
-  company: 'Farmer search and job posting arrive in later build steps.',
+  company: 'Messages arrive in a later build step.',
   admin: 'More moderation tools arrive in later build steps.',
 }
 
@@ -21,7 +21,7 @@ export default function DashboardHome() {
   const { profile } = useAuth()
   const needsVerification = profile.role === 'farmer' || profile.role === 'company'
   const banner = needsVerification ? BANNER[profile.verification] : null
-  const hasStats = profile.role === 'farmer' || profile.role === 'buyer'
+  const hasStats = profile.role !== 'admin'
   const stats = useQuery({ queryKey: ['dashboard-stats', profile.role], queryFn: () => getStats(profile.role), enabled: hasStats })
   return (
     <section className="flex flex-col gap-4">
@@ -38,7 +38,9 @@ export default function DashboardHome() {
         <div className="grid gap-3 sm:grid-cols-3">
           {(profile.role === 'farmer'
             ? [['Active listings', stats.data?.activeListings, '/farmer/products'], ['Waiting for your answer', stats.data?.waitingForYou, '/farmer/offers'], ['Confirmed orders', stats.data?.confirmedOrders, '/farmer/orders']]
-            : [['Open negotiations', stats.data?.openNegotiations, '/buyer/offers'], ['Waiting for your answer', stats.data?.waitingForYou, '/buyer/offers'], ['Confirmed orders', stats.data?.confirmedOrders, '/buyer/orders']]
+            : profile.role === 'company'
+              ? [['Open jobs', stats.data?.openJobs, '/company/jobs'], ['New applications', stats.data?.newApplications, '/company/applications'], ['Invitations waiting', stats.data?.pendingInvitations, '/company/invitations']]
+              : [['Open negotiations', stats.data?.openNegotiations, '/buyer/offers'], ['Waiting for your answer', stats.data?.waitingForYou, '/buyer/offers'], ['Confirmed orders', stats.data?.confirmedOrders, '/buyer/orders']]
           ).map(([label, n, to]) => (
             <Link key={label} to={to} className="rounded-xl border border-line p-4 hover:bg-primary-tint">
               <div className="text-2xl font-bold">{stats.isSuccess ? n : '-'}</div>

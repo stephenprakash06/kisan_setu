@@ -108,7 +108,7 @@ npm install
 npm run db:stop
 npm run db:start
 npm run db:reset
-npm run db:test      # 319 database tests
+npm run db:test      # 428 database tests
 npm test             # 36 front-end tests
 npm run dev
 ```
@@ -138,7 +138,7 @@ To get a local administrator back after every reset, copy `supabase/examples/see
 
 - Migrations 9 to 11 add the helper functions, table permissions and policies, and storage buckets and rules. Summary table: `docs/access-rules.md`.
 - `npm run db:test` now includes 116 attack-style tests (`003_access_rules.test.sql`). Each one runs a query as a real database role (visitor, farmer, buyer, company, admin, suspended user) and checks it is allowed or refused.
-- After pulling this version run `npm run db:reset` and then `npm run db:test`. All 319 should pass. Local API row limit is now 100.
+- After pulling this version run `npm run db:reset` and then `npm run db:test`. All 428 should pass. Local API row limit is now 100.
 - Not covered yet (needs the functions built in later phases): offers, orders, hiring changes, verification decisions and admin actions. Until then those tables are read-only for everyone.
 
 ## Verification (Phase 6b)
@@ -167,3 +167,11 @@ To get a local administrator back after every reset, copy `supabase/examples/see
 - **Rules (all enforced by the database):** one open negotiation per buyer and product; only the side whose turn it is can answer; at most 10 rounds; 7 days to answer (the clock restarts at each answer); at most 20 open negotiations per buyer; accepting locks the product, checks the stock, creates the order and reduces the stock in one step, so the last stock can never be sold twice.
 - Migration `20260101000014_negotiation_functions.sql`; tests `007_negotiation.test.sql` (82 checks). A real two-session test confirmed that two simultaneous acceptances for the last stock give exactly one order.
 - Not yet: messaging between buyer and farmer (Phase 10), the notification bell (Phase 10). Notifications are already saved in the database.
+
+## Company hiring (Phase 9)
+
+- **Companies:** *Company profile* (with logo picture), *Find farmers* (filter by crop, skill, state, district, experience, availability, verified), *My jobs* (drafts, publish, close, reopen; publishing needs a verified company), *Applications* (shortlist, make offer, decline) and *Invitations* (withdraw).
+- **Farmers:** *Jobs* (open jobs board and detail page, apply with a note) and *Applications* (accept or decline invitations, accept an offer, withdraw).
+- **Public:** `/farmers` has the same filters and each farmer has a profile page. Village and phone are never shown.
+- **Rules (enforced by the database):** one application per farmer and job; a farmer accepts only after an offer; a job with N openings closes when N are hired, so the last place cannot be taken twice; one invitation per farmer and job, which expires after 14 days and can be sent again after a decline, withdrawal or expiry; at most 30 invitations per company per day; verification is not needed to apply.
+- Migration `20260101000015_hiring_functions.sql`; tests `008_hiring.test.sql` (109 checks). A real two-session test confirmed two farmers cannot both take the last place.

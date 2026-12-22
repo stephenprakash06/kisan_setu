@@ -44,16 +44,3 @@ export async function getPublicProduct(id) {
   if (error) throw error
   return data
 }
-
-export async function searchFarmers({ state, availability, verifiedOnly, page = 1 } = {}) {
-  let q = client()
-    .from('farmer_profiles')
-    .select('profile_id, experience_years, crops, skills, availability, profiles!inner(full_name, avatar_path, verification, state, district)', { count: 'exact' })
-  if (state) q = q.eq('profiles.state', state)
-  if (availability) q = q.eq('availability', availability)
-  if (verifiedOnly) q = q.eq('profiles.verification', 'verified')
-  q = q.range((page - 1) * PAGE_SIZE, page * PAGE_SIZE - 1)
-  const { data, count, error } = await q
-  if (error) throw error
-  return { items: data, total: count ?? 0 }
-}

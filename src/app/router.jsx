@@ -18,6 +18,16 @@ import OffersListPage from '../features/offers/pages/OffersListPage.jsx'
 import OfferDetailPage from '../features/offers/pages/OfferDetailPage.jsx'
 import OrdersPage from '../features/orders/pages/OrdersPage.jsx'
 import BuyerProfilePage from '../features/profiles/pages/BuyerProfilePage.jsx'
+import JobBoardPage from '../features/jobs/pages/JobBoardPage.jsx'
+import JobDetailPage from '../features/jobs/pages/JobDetailPage.jsx'
+import MyJobsPage from '../features/jobs/pages/MyJobsPage.jsx'
+import JobFormPage from '../features/jobs/pages/JobFormPage.jsx'
+import CompanyApplicationsPage from '../features/hiring/pages/CompanyApplicationsPage.jsx'
+import CompanyInvitationsPage from '../features/hiring/pages/CompanyInvitationsPage.jsx'
+import CompanyFarmersPage from '../features/hiring/pages/CompanyFarmersPage.jsx'
+import FarmerApplicationsPage from '../features/hiring/pages/FarmerApplicationsPage.jsx'
+import FarmerProfileViewPage from '../features/hiring/pages/FarmerProfileViewPage.jsx'
+import CompanyProfilePage from '../features/profiles/pages/CompanyProfilePage.jsx'
 import FarmerProfilePage from '../features/profiles/pages/FarmerProfilePage.jsx'
 import MyProductsPage from '../features/products/pages/MyProductsPage.jsx'
 import ProductFormPage from '../features/products/pages/ProductFormPage.jsx'
@@ -38,6 +48,7 @@ export const routes = [
       { path: '/products', element: <MarketplacePage /> },
       { path: '/products/:id', element: <ProductDetailPage /> },
       { path: '/farmers', element: <FarmersPage /> },
+      { path: '/farmers/:id', element: <FarmerProfileViewPage backTo="/farmers" /> },
       { path: '/forgot-password', element: <ForgotPasswordPage /> },
       { path: '/reset-password', element: <ResetPasswordPage /> },
       { path: '/forbidden', element: <Forbidden /> },
@@ -57,6 +68,9 @@ export const routes = [
     { path: '/farmer/offers', element: <OffersListPage role="farmer" /> },
     { path: '/farmer/offers/:id', element: <OfferDetailPage role="farmer" /> },
     { path: '/farmer/orders', element: <OrdersPage role="farmer" /> },
+    { path: '/farmer/jobs', element: <JobBoardPage /> },
+    { path: '/farmer/jobs/:id', element: <JobDetailPage /> },
+    { path: '/farmer/applications', element: <FarmerApplicationsPage /> },
   ]),
   dashboard('buyer', [
     { path: '/buyer/offers', element: <OffersListPage role="buyer" /> },
@@ -64,7 +78,17 @@ export const routes = [
     { path: '/buyer/orders', element: <OrdersPage role="buyer" /> },
     { path: '/buyer/profile', element: <BuyerProfilePage /> },
   ]),
-  dashboard('company', [{ path: '/company/verification', element: <VerificationPage /> }]),
+  dashboard('company', [
+    { path: '/company/verification', element: <VerificationPage /> },
+    { path: '/company/profile', element: <CompanyProfilePage /> },
+    { path: '/company/farmers', element: <CompanyFarmersPage /> },
+    { path: '/company/farmers/:id', element: <FarmerProfileViewPage backTo="/company/farmers" /> },
+    { path: '/company/jobs', element: <MyJobsPage /> },
+    { path: '/company/jobs/new', element: <JobFormPage /> },
+    { path: '/company/jobs/:id/edit', element: <JobFormPage /> },
+    { path: '/company/applications', element: <CompanyApplicationsPage /> },
+    { path: '/company/invitations', element: <CompanyInvitationsPage /> },
+  ]),
   dashboard('admin', [{ path: '/admin/verification', element: <AdminVerificationPage /> }]),
 ]
 

@@ -77,3 +77,18 @@ export async function saveBuyerProfile(userId, { profile, buyer, phone }) {
     : await db.from('profile_contacts').delete().eq('profile_id', userId)
   if (c.error) throw c.error
 }
+
+export async function getCompany(userId) {
+  const db = client()
+  const [profile, company] = await Promise.all([
+    db.from('profiles').select('id, full_name, avatar_path, updated_at').eq('id', userId).single(),
+    db.from('companies').select('id, name, description, state, district, address, website, contact_email, contact_phone').eq('owner_id', userId).single(),
+  ])
+  for (const r of [profile, company]) if (r.error) throw r.error
+  return { profile: profile.data, company: company.data }
+}
+
+export async function saveCompany(userId, row) {
+  const { error } = await client().from('companies').update(row).eq('owner_id', userId)
+  if (error) throw error
+}
