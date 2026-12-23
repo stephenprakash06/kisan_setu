@@ -5,6 +5,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { AuthContext } from '../../auth/AuthContext.js'
 
+vi.mock('../../messaging/components/MessageButton.jsx', () => ({ default: () => null }))
 vi.mock('../api/offersApi.js', () => ({ listMyOffers: vi.fn(), getOfferHistory: vi.fn(), respondToOffer: vi.fn() }))
 import * as api from '../api/offersApi.js'
 import OfferDetailPage from './OfferDetailPage.jsx'
@@ -25,7 +26,7 @@ function renderPage(role, over) {
   const id = role === 'farmer' ? 'f1' : 'b1'
   render(
     <QueryClientProvider client={client}>
-      <AuthContext.Provider value={{ loading: false, session: { user: { id } }, profile: { id, role, status: 'active', verification: 'verified', full_name: 'Me' }, role, profileError: false, retryProfile() { }, signOut() { } }}>
+      <AuthContext.Provider value={{ loading: false, session: { user: { id } }, profile: { id, role, status: 'active', verification: 'verified', full_name: 'Me' }, role, profileError: false, retryProfile() {}, signOut() {} }}>
         <MemoryRouter initialEntries={['/x/offers/o1']}>
           <Routes><Route path="/x/offers/:id" element={<OfferDetailPage role={role} />} /></Routes>
         </MemoryRouter>

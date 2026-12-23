@@ -5,9 +5,6 @@ import { useAuth } from '../auth/AuthContext.js'
 import Alert from '../../components/feedback/Alert.jsx'
 
 const NEXT = {
-  farmer: 'Messages arrive in a later build step.',
-  buyer: 'Messages arrive in a later build step.',
-  company: 'Messages arrive in a later build step.',
   admin: 'More moderation tools arrive in later build steps.',
 }
 
@@ -49,7 +46,7 @@ export default function DashboardHome() {
           ))}
         </div>
       )}
-      <Alert tone="info">{NEXT[profile.role]}</Alert>
+      {NEXT[profile.role] && <Alert tone="info">{NEXT[profile.role]}</Alert>}
     </section>
   )
 }

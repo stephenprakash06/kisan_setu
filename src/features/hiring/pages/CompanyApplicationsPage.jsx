@@ -8,6 +8,7 @@ import { friendlyDbError } from '../../../lib/dbErrors.js'
 import { COMPANY_APPLICATION_STATUS } from '../../../lib/hiringText.js'
 import { AVAILABILITY } from '../../../lib/options.js'
 import { listCompanyApplications, setApplicationStatus } from '../api/hiringApi.js'
+import MessageButton from '../../messaging/components/MessageButton.jsx'
 
 const TABS = [['review', 'To review', ['submitted', 'shortlisted']], ['offered', 'Offers made', ['offered']], ['hired', 'Hired', ['accepted']], ['closed', 'Closed', ['rejected', 'withdrawn']]]
 const tone = { submitted: 'bg-warn-bg text-warn', shortlisted: 'bg-primary-tint text-primary', offered: 'bg-primary-tint text-primary', accepted: 'bg-primary text-white', rejected: 'bg-surface text-muted border border-line', withdrawn: 'bg-surface text-muted border border-line' }
@@ -68,6 +69,7 @@ export default function CompanyApplicationsPage() {
                 {a.cover_note && <p className="text-sm">“{a.cover_note}”</p>}
               </div>
             </div>
+            <div><MessageButton role="company" otherId={a.farmer_id} /></div>
             {['submitted', 'shortlisted', 'offered'].includes(a.status) && (
               confirmId === a.application_id ? (
                 <div className="flex items-center gap-3">

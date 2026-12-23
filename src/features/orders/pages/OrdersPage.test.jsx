@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+vi.mock('../../messaging/components/MessageButton.jsx', () => ({ default: () => null }))
 vi.mock('../../offers/api/offersApi.js', () => ({ listMyOrders: vi.fn(), updateOrderStatus: vi.fn() }))
 import * as api from '../../offers/api/offersApi.js'
 import OrdersPage from './OrdersPage.jsx'

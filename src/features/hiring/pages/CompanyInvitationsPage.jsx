@@ -6,6 +6,7 @@ import Spinner from '../../../components/feedback/Spinner.jsx'
 import { friendlyDbError } from '../../../lib/dbErrors.js'
 import { INVITATION_STATUS } from '../../../lib/hiringText.js'
 import { listCompanyInvitations, withdrawInvitation } from '../api/hiringApi.js'
+import MessageButton from '../../messaging/components/MessageButton.jsx'
 
 export default function CompanyInvitationsPage() {
   const queryClient = useQueryClient()
@@ -38,6 +39,7 @@ export default function CompanyInvitationsPage() {
               <h2 className="font-semibold"><Link to={`/company/farmers/${i.farmer_id}`} className="hover:underline">{i.farmer_name}</Link></h2>
               <p className="text-sm text-muted">For: {i.job_title} · <strong>{INVITATION_STATUS[i.status]}</strong>{i.status === 'pending' && ` · expires ${new Date(i.expires_at).toLocaleDateString()}`}</p>
               {i.message && <p className="text-sm">“{i.message}”</p>}
+              <div><MessageButton role="company" otherId={i.farmer_id} /></div>
             </div>
             {i.status === 'pending' && (confirmId === i.invitation_id ? (
               <div className="flex items-center gap-3">

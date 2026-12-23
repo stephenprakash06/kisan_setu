@@ -108,7 +108,7 @@ npm install
 npm run db:stop
 npm run db:start
 npm run db:reset
-npm run db:test      # 428 database tests
+npm run db:test      # 460 database tests
 npm test             # 36 front-end tests
 npm run dev
 ```
@@ -138,7 +138,7 @@ To get a local administrator back after every reset, copy `supabase/examples/see
 
 - Migrations 9 to 11 add the helper functions, table permissions and policies, and storage buckets and rules. Summary table: `docs/access-rules.md`.
 - `npm run db:test` now includes 116 attack-style tests (`003_access_rules.test.sql`). Each one runs a query as a real database role (visitor, farmer, buyer, company, admin, suspended user) and checks it is allowed or refused.
-- After pulling this version run `npm run db:reset` and then `npm run db:test`. All 428 should pass. Local API row limit is now 100.
+- After pulling this version run `npm run db:reset` and then `npm run db:test`. All 460 should pass. Local API row limit is now 100.
 - Not covered yet (needs the functions built in later phases): offers, orders, hiring changes, verification decisions and admin actions. Until then those tables are read-only for everyone.
 
 ## Verification (Phase 6b)
@@ -175,3 +175,10 @@ To get a local administrator back after every reset, copy `supabase/examples/see
 - **Public:** `/farmers` has the same filters and each farmer has a profile page. Village and phone are never shown.
 - **Rules (enforced by the database):** one application per farmer and job; a farmer accepts only after an offer; a job with N openings closes when N are hired, so the last place cannot be taken twice; one invitation per farmer and job, which expires after 14 days and can be sent again after a decline, withdrawal or expiry; at most 30 invitations per company per day; verification is not needed to apply.
 - Migration `20260101000015_hiring_functions.sql`; tests `008_hiring.test.sql` (109 checks). A real two-session test confirmed two farmers cannot both take the last place.
+
+## Messaging and notifications (Phase 10)
+
+- **Message** buttons on offers, orders, applications and invitations open a conversation. A conversation can start only between people who already have an offer, application or invitation between them; admins are never a partner.
+- Messages are plain text (up to 2,000 characters), cannot be edited or deleted, and are limited to 20 per minute. Open screens refresh every 10 seconds.
+- **Notifications** in the dashboard header show the unread count (checked every 30 seconds). Opening one marks it read and goes to the right page.
+- Migration `20260101000016_messaging_functions.sql`; tests `009_messaging.test.sql` (32 checks).

@@ -2,6 +2,7 @@ import { Link, NavLink, Outlet } from 'react-router-dom'
 import { useAuth } from '../../features/auth/AuthContext.js'
 import StatusBadge from '../ui/StatusBadge.jsx'
 import Avatar from '../ui/Avatar.jsx'
+import NotificationBell from '../../features/notifications/components/NotificationBell.jsx'
 import { NAV, ROLE_LABEL } from '../../lib/navigation.js'
 
 const base = 'whitespace-nowrap rounded-lg px-3 py-2 text-sm'
@@ -16,6 +17,7 @@ export default function DashboardShell() {
           KisanSetu
         </Link>
         <div className="flex flex-wrap items-center gap-3 text-sm">
+          {profile.role !== 'admin' && <NotificationBell role={profile.role} />}
           <Avatar name={profile.full_name} path={profile.avatar_path} version={profile.updated_at} size={36} />
           <span className="font-medium">{profile.full_name}</span>
           <span className="text-muted">{ROLE_LABEL[profile.role]}</span>

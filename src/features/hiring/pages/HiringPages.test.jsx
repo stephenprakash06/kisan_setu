@@ -5,6 +5,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { AuthContext } from '../../auth/AuthContext.js'
 
+vi.mock('../../messaging/components/MessageButton.jsx', () => ({ default: () => null }))
 vi.mock('../api/hiringApi.js', () => ({
   listCompanyApplications: vi.fn(), setApplicationStatus: vi.fn(), listCompanyInvitations: vi.fn(), withdrawInvitation: vi.fn(),
   listMyApplications: vi.fn(), listMyInvitations: vi.fn(), respondToApplication: vi.fn(), respondToInvitation: vi.fn(),

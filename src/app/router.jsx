@@ -28,11 +28,20 @@ import CompanyFarmersPage from '../features/hiring/pages/CompanyFarmersPage.jsx'
 import FarmerApplicationsPage from '../features/hiring/pages/FarmerApplicationsPage.jsx'
 import FarmerProfileViewPage from '../features/hiring/pages/FarmerProfileViewPage.jsx'
 import CompanyProfilePage from '../features/profiles/pages/CompanyProfilePage.jsx'
+import MessagesPage from '../features/messaging/pages/MessagesPage.jsx'
+import MessageRedirect from '../features/messaging/pages/MessageRedirect.jsx'
+import NotificationsPage from '../features/notifications/pages/NotificationsPage.jsx'
 import FarmerProfilePage from '../features/profiles/pages/FarmerProfilePage.jsx'
 import MyProductsPage from '../features/products/pages/MyProductsPage.jsx'
 import ProductFormPage from '../features/products/pages/ProductFormPage.jsx'
 import AdminVerificationPage from '../features/verification/pages/AdminVerificationPage.jsx'
 import { GuestOnly, RedirectByRole, RequireAuth, RequireRole } from '../routes/guards/guards.jsx'
+
+const talk = (role) => [
+  { path: `/${role}/messages`, element: <MessagesPage role={role} /> },
+  { path: `/${role}/messages/:id`, element: <MessagesPage role={role} /> },
+  { path: `/${role}/notifications`, element: <NotificationsPage /> },
+]
 
 const dashboard = (role, extra = []) => ({
   element: <RequireRole roles={[role]} />,
@@ -54,12 +63,13 @@ export const routes = [
       { path: '/forbidden', element: <Forbidden /> },
       { path: '/suspended', element: <Suspended /> },
       { path: '/no-profile', element: <NoProfile /> },
-      { element: <RequireAuth />, children: [{ path: '/dashboard', element: <RedirectByRole /> }] },
+      { element: <RequireAuth />, children: [{ path: '/dashboard', element: <RedirectByRole /> }, { path: '/messages/:id', element: <MessageRedirect /> }] },
       ...(import.meta.env.DEV ? [{ path: '/setup-check', element: <SetupCheck /> }] : []),
       { path: '*', element: <NotFound /> },
     ],
   },
   dashboard('farmer', [
+    ...talk('farmer'),
     { path: '/farmer/verification', element: <VerificationPage /> },
     { path: '/farmer/products', element: <MyProductsPage /> },
     { path: '/farmer/products/new', element: <ProductFormPage /> },
@@ -73,12 +83,14 @@ export const routes = [
     { path: '/farmer/applications', element: <FarmerApplicationsPage /> },
   ]),
   dashboard('buyer', [
+    ...talk('buyer'),
     { path: '/buyer/offers', element: <OffersListPage role="buyer" /> },
     { path: '/buyer/offers/:id', element: <OfferDetailPage role="buyer" /> },
     { path: '/buyer/orders', element: <OrdersPage role="buyer" /> },
     { path: '/buyer/profile', element: <BuyerProfilePage /> },
   ]),
   dashboard('company', [
+    ...talk('company'),
     { path: '/company/verification', element: <VerificationPage /> },
     { path: '/company/profile', element: <CompanyProfilePage /> },
     { path: '/company/farmers', element: <CompanyFarmersPage /> },

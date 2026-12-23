@@ -8,6 +8,7 @@ import { formatINR, formatQty } from '../../../lib/format.js'
 import { ORDER_STATUS } from '../../../lib/offerText.js'
 import { reasonSchema } from '../../../lib/validators/offers.js'
 import { listMyOrders, updateOrderStatus } from '../../offers/api/offersApi.js'
+import MessageButton from '../../messaging/components/MessageButton.jsx'
 
 const tone = { confirmed: 'bg-warn-bg text-warn', completed: 'bg-primary-tint text-primary', cancelled: 'bg-surface text-muted border border-line' }
 
@@ -54,6 +55,7 @@ export default function OrdersPage({ role }) {
             </div>
             <p className="text-sm">{formatQty(o.quantity)} {o.unit} at {formatINR(o.agreed_price_per_unit)} per {o.unit} · Total <strong>{formatINR(o.total_amount)}</strong></p>
             <p className="text-sm text-muted">{role === 'farmer' ? 'Buyer' : 'Farmer'}: {role === 'farmer' ? o.buyer_name : o.farmer_name} · {new Date(o.created_at).toLocaleDateString()}</p>
+            <div><MessageButton role={role} otherId={role === 'farmer' ? o.buyer_id : o.farmer_id} /></div>
             {o.status === 'cancelled' && o.cancel_reason && <p className="text-sm text-muted">Reason: {o.cancel_reason}</p>}
             {o.status === 'confirmed' && (
               cancelId === o.order_id ? (

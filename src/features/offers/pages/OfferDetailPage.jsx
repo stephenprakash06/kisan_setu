@@ -11,6 +11,7 @@ import OfferStatusBadge from '../components/OfferStatusBadge.jsx'
 import { friendlyDbError } from '../../../lib/dbErrors.js'
 import { formatINR, formatQty } from '../../../lib/format.js'
 import { getOfferHistory, listMyOffers, respondToOffer } from '../api/offersApi.js'
+import MessageButton from '../../messaging/components/MessageButton.jsx'
 
 const MAX_ROUNDS = 10
 
@@ -76,6 +77,7 @@ export default function OfferDetailPage({ role }) {
 
       <div className="flex flex-col gap-1 rounded-xl border border-line p-4">
         <p className="text-sm text-muted">{role === 'farmer' ? 'Buyer' : 'Farmer'}: {other}</p>
+        <div><MessageButton role={role} otherId={role === 'farmer' ? offer.buyer_id : offer.farmer_id} /></div>
         <p className="text-lg">{formatQty(offer.quantity)} {offer.unit} at <strong>{formatINR(offer.price_per_unit)}</strong> per {offer.unit}</p>
         <p className="text-sm">Total: {formatINR(total)}</p>
         <p className="text-sm text-muted">Listed at {formatINR(offer.listed_price)} per {offer.unit} · {formatQty(offer.available_quantity)} {offer.unit} in stock · Round {offer.round_count} of {MAX_ROUNDS}</p>
