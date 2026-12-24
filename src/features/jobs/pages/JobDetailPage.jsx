@@ -10,6 +10,7 @@ import { friendlyDbError } from '../../../lib/dbErrors.js'
 import { APPLICATION_STATUS } from '../../../lib/hiringText.js'
 import { jobTypeLabel, payText } from '../../../lib/validators/jobs.js'
 import { getOpenJob } from '../api/jobsApi.js'
+import ReportButton from '../../reports/components/ReportButton.jsx'
 
 export default function JobDetailPage() {
   const { id } = useParams()
@@ -72,6 +73,8 @@ export default function JobDetailPage() {
           </div>
         </div>
       )}
+
+      <ReportButton type="job" targetId={j.id} />
 
       {notice && <Alert tone={notice.tone}>{notice.text}</Alert>}
       {existing && !canApply && <Alert tone="info">Your application: <strong>{APPLICATION_STATUS[existing.status]}</strong>. <Link to="/farmer/applications" className="font-medium underline">See your applications</Link></Alert>}

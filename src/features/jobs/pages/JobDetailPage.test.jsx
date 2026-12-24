@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+vi.mock('../../reports/components/ReportButton.jsx', () => ({ default: () => null }))
 vi.mock('../api/jobsApi.js', () => ({ getOpenJob: vi.fn() }))
 vi.mock('../../hiring/api/hiringApi.js', () => ({ listMyApplications: vi.fn(), applyToJob: vi.fn() }))
 import * as jobs from '../api/jobsApi.js'

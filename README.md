@@ -108,7 +108,7 @@ npm install
 npm run db:stop
 npm run db:start
 npm run db:reset
-npm run db:test      # 460 database tests
+npm run db:test      # 515 database tests
 npm test             # 36 front-end tests
 npm run dev
 ```
@@ -138,7 +138,7 @@ To get a local administrator back after every reset, copy `supabase/examples/see
 
 - Migrations 9 to 11 add the helper functions, table permissions and policies, and storage buckets and rules. Summary table: `docs/access-rules.md`.
 - `npm run db:test` now includes 116 attack-style tests (`003_access_rules.test.sql`). Each one runs a query as a real database role (visitor, farmer, buyer, company, admin, suspended user) and checks it is allowed or refused.
-- After pulling this version run `npm run db:reset` and then `npm run db:test`. All 460 should pass. Local API row limit is now 100.
+- After pulling this version run `npm run db:reset` and then `npm run db:test`. All 515 should pass. Local API row limit is now 100.
 - Not covered yet (needs the functions built in later phases): offers, orders, hiring changes, verification decisions and admin actions. Until then those tables are read-only for everyone.
 
 ## Verification (Phase 6b)
@@ -182,3 +182,12 @@ To get a local administrator back after every reset, copy `supabase/examples/see
 - Messages are plain text (up to 2,000 characters), cannot be edited or deleted, and are limited to 20 per minute. Open screens refresh every 10 seconds.
 - **Notifications** in the dashboard header show the unread count (checked every 30 seconds). Opening one marks it read and goes to the right page.
 - Migration `20260101000016_messaging_functions.sql`; tests `009_messaging.test.sql` (32 checks).
+
+## Administration and reporting (Phase 11)
+
+- **Admin dashboard:** Overview counts, Verification, Users (suspend, reactivate, remove verified badge, remove picture), Listings and Jobs (remove with a reason), Activity (negotiations and orders), Reports and Audit log.
+- **Private data:** administrators see phone numbers and messages only through functions that write an audit entry for every look. Direct table access stays closed.
+- **Reports:** logged-in users can report a listing, job or person. One open report per target, at most 10 a day.
+- Administrator accounts cannot be suspended or changed from the screens.
+- Known limitation: a removed listing is hidden from the site, but its picture files remain reachable by their direct address until a later clean-up.
+- Migration `20260101000017_admin_functions.sql`; tests `010_admin.test.sql` (55 checks).

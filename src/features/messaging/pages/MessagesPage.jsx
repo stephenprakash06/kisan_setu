@@ -9,6 +9,7 @@ import Button from '../../../components/ui/Button.jsx'
 import { friendlyDbError } from '../../../lib/dbErrors.js'
 import { ROLE_LABEL } from '../../../lib/navigation.js'
 import { listConversations, listMessages, markConversationRead, sendMessage } from '../api/messagingApi.js'
+import ReportButton from '../../reports/components/ReportButton.jsx'
 
 const POLL = 10_000 // screens refresh every 10 seconds while open
 
@@ -62,6 +63,7 @@ function Thread({ id, conversation }) {
           </div>
         </div>
       )}
+      {conversation && <ReportButton type="user" targetId={conversation.other_id} />}
       {messages.isPending && <Spinner />}
       {messages.isError && <Alert tone="error">{friendlyDbError(messages.error)}</Alert>}
       <ol aria-label="Messages" className="flex max-h-96 flex-col gap-2 overflow-y-auto">

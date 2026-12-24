@@ -22,7 +22,8 @@ export const NAV = {
   admin: [
     { label: 'Overview', to: '/admin' },
     { label: 'Verification', to: '/admin/verification' },
-    { label: 'Users' }, { label: 'Listings' }, { label: 'Jobs' }, { label: 'Reports' }, { label: 'Audit log' },
+    { label: 'Users', to: '/admin/users' }, { label: 'Listings', to: '/admin/listings' }, { label: 'Jobs', to: '/admin/jobs' },
+    { label: 'Activity', to: '/admin/activity' }, { label: 'Reports', to: '/admin/reports' }, { label: 'Audit log', to: '/admin/audit' },
   ],
 }
 

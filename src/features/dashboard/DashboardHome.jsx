@@ -2,10 +2,10 @@ import { Link } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { getStats } from './api/statsApi.js'
 import { useAuth } from '../auth/AuthContext.js'
+import AdminOverview from '../admin/pages/AdminOverview.jsx'
 import Alert from '../../components/feedback/Alert.jsx'
 
 const NEXT = {
-  admin: 'More moderation tools arrive in later build steps.',
 }
 
 const BANNER = {
@@ -16,9 +16,13 @@ const BANNER = {
 
 export default function DashboardHome() {
   const { profile } = useAuth()
+  return profile.role === 'admin' ? <AdminOverview /> : <UserHome profile={profile} />
+}
+
+function UserHome({ profile }) {
   const needsVerification = profile.role === 'farmer' || profile.role === 'company'
   const banner = needsVerification ? BANNER[profile.verification] : null
-  const hasStats = profile.role !== 'admin'
+  const hasStats = true
   const stats = useQuery({ queryKey: ['dashboard-stats', profile.role], queryFn: () => getStats(profile.role), enabled: hasStats })
   return (
     <section className="flex flex-col gap-4">

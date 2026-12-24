@@ -31,6 +31,11 @@ import CompanyProfilePage from '../features/profiles/pages/CompanyProfilePage.js
 import MessagesPage from '../features/messaging/pages/MessagesPage.jsx'
 import MessageRedirect from '../features/messaging/pages/MessageRedirect.jsx'
 import NotificationsPage from '../features/notifications/pages/NotificationsPage.jsx'
+import UsersPage from '../features/admin/pages/UsersPage.jsx'
+import ContentPage from '../features/admin/pages/ContentPage.jsx'
+import ActivityPage from '../features/admin/pages/ActivityPage.jsx'
+import ReportsPage from '../features/admin/pages/ReportsPage.jsx'
+import AuditLogPage from '../features/admin/pages/AuditLogPage.jsx'
 import FarmerProfilePage from '../features/profiles/pages/FarmerProfilePage.jsx'
 import MyProductsPage from '../features/products/pages/MyProductsPage.jsx'
 import ProductFormPage from '../features/products/pages/ProductFormPage.jsx'
@@ -101,7 +106,15 @@ export const routes = [
     { path: '/company/applications', element: <CompanyApplicationsPage /> },
     { path: '/company/invitations', element: <CompanyInvitationsPage /> },
   ]),
-  dashboard('admin', [{ path: '/admin/verification', element: <AdminVerificationPage /> }]),
+  dashboard('admin', [
+    { path: '/admin/verification', element: <AdminVerificationPage /> },
+    { path: '/admin/users', element: <UsersPage /> },
+    { path: '/admin/listings', element: <ContentPage key="listings" kind="listings" /> },
+    { path: '/admin/jobs', element: <ContentPage key="jobs" kind="jobs" /> },
+    { path: '/admin/activity', element: <ActivityPage /> },
+    { path: '/admin/reports', element: <ReportsPage /> },
+    { path: '/admin/audit', element: <AuditLogPage /> },
+  ]),
 ]
 
 export const router = createBrowserRouter(routes)

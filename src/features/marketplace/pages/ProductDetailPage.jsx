@@ -11,6 +11,7 @@ import { listMyOffers, submitOffer } from '../../offers/api/offersApi.js'
 import { friendlyDbError } from '../../../lib/dbErrors.js'
 import { formatINR, formatQty } from '../../../lib/format.js'
 import { getPublicProduct } from '../api/marketplaceApi.js'
+import ReportButton from '../../reports/components/ReportButton.jsx'
 
 function OfferPanel({ product }) {
   const { loading, session, profile } = useAuth()
@@ -107,6 +108,7 @@ export default function ProductDetailPage() {
             </div>
           )}
           <OfferPanel product={p} />
+          <ReportButton type="product" targetId={p.id} />
         </div>
       </div>
     </section>

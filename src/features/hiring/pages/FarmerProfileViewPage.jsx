@@ -10,6 +10,7 @@ import { listMyJobs } from '../../jobs/api/jobsApi.js'
 import { friendlyDbError } from '../../../lib/dbErrors.js'
 import { AVAILABILITY } from '../../../lib/options.js'
 import { getFarmerPublic, sendInvitation } from '../api/hiringApi.js'
+import ReportButton from '../../reports/components/ReportButton.jsx'
 
 function InvitePanel({ farmerId }) {
   const queryClient = useQueryClient()
@@ -96,6 +97,7 @@ export default function FarmerProfileViewPage({ backTo = '/farmers' }) {
       </dl>
       {f.bio && <p className="whitespace-pre-line text-sm">{f.bio}</p>}
       {profile?.role === 'company' && <InvitePanel farmerId={f.profile_id} />}
+      <ReportButton type="user" targetId={f.profile_id} />
     </section>
   )
 }
